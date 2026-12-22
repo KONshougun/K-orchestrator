@@ -3,6 +3,8 @@ package orchestrator
 import (
 	"encoding/json"
 	"net/http"
+
+	tasks "github.com/KONshougun/K-orchestrator/requests"
 )
 
 func (o *Orchestrator) initWebServer() *http.Server {
@@ -21,16 +23,18 @@ func (o *Orchestrator) initWebServer() *http.Server {
 		Handler: mux,
 	}
 }
-func (o *Orchestrator) startWebServer(ch chan error) {
+func (o *Orchestrator) startWebServer() {
 	if err := o.webServer.ListenAndServe(); err != nil &&
 		err != http.ErrServerClosed {
-		ch <- err
+		o.addError("web_server", err.Error())
 	}
 }
 func (o *Orchestrator) createTask(w http.ResponseWriter, r *http.Request) {
-	
-	err := json.NewDecoder(r.Body).Decode(&task)
+	var task tasks.GenerateReportTask
 
+	if err := json.NewDecoder(r.Body).Decode(&task); err != nil {
+		o.addError("web_server", err.Error())
+	}
 }
 
 func (o *Orchestrator) getTasks(w http.ResponseWriter, r *http.Request) {

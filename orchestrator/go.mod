@@ -8,6 +8,7 @@ require (
 )
 
 require (
+	github.com/KONshougun/K-orchestrator v0.0.0-20261219172530-20a8ce204cf1 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
 	github.com/jackc/puddle/v2 v2.2.3 // indirect

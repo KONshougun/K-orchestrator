@@ -39,3 +39,6 @@ func (o *Orchestrator) initDbConn() (*pgxpool.Pool, error) {
 
 	return pool, nil
 }
+func (o *Orchestrator) addError(entity string, msg string){
+	o.pool.Exec(context.Background(), "")
+}

@@ -16,9 +16,9 @@ func loadEnv() {
 func main() {
 	loadEnv()
 
-	orche, err := orchestrator.NewOrchestrator(2)
+	orche, err := orchestrator.NewOrchestrator()
 	if err != nil {
 		log.Fatal(err)
 	}
-	orche.Start()
+	orche.Start(2)
 }

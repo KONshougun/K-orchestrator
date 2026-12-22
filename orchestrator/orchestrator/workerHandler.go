@@ -6,23 +6,28 @@ import (
 	"net"
 )
 
-func (o *Orchestrator) initWorkConn(workLen uint8) ([]net.Conn, error) {
-
-	conns := make([]net.Conn, workLen)
+func (o *Orchestrator) setConn(idx int) error {
 
 	listener, err := net.Listen("tcp", ":18854")
 	if err != nil {
-		return nil, err
+		return err
 	}
-	for i := range workLen {
-		conns[i], err = listener.Accept()
-		if err != nil {
-			return nil, err
-		}
+	defer listener.Close()
+
+	conn, err := listener.Accept()
+	if err != nil {
+		return err
 	}
 
-	fmt.Println("connessioni coi worker completate")
-	return conns, nil
+	o.workerConns[idx] = conn
+	fmt.Println("connessione col worker completata")
+	return nil
+}
+
+func (o *Orchestrator) startWorkHandler(workersLen int) {
+	for i := range workersLen {
+		go o.setConn(i)
+	}
 }
 
 func (o *Orchestrator) read(i int, ch chan error) {
